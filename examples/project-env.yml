@@ -1,0 +1,34 @@
+# Example .dsh/project-env.yml — place at the project root (or any parent of cwd).
+kind: python-ml
+defaultSurface: backend
+
+surfaces:
+  backend:
+    cwd: backend_v2
+    env:
+      RUN: uvicorn app.main:app --reload --port 8000
+      VENV: .venv
+    meta:
+      - kind: architecture
+        file: ARCHITECTURE.md
+        always: ["0 决策摘要"]
+        sections: ["2 限界上下文", "10 ADR"]
+      - kind: domain
+        file: DOMAIN.md
+        sections: ["5 模型与焦炭塔区段"]
+  frontend:
+    cwd: frontend
+    env:
+      RUN: pnpm dev
+    meta:
+      - kind: architecture
+        file: ARCHITECTURE.md
+        always: ["0 决策摘要"]
+        sections: ["6 前端架构"]
+      - kind: design
+        file: DESIGN.md
+        always: ["0 定位与原则"]
+        sections: ["1 Design Tokens", "4 术语注册表"]
+      - kind: flow
+        file: FLOWS.md
+        flows: []

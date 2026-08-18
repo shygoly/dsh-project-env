@@ -1,0 +1,4 @@
+# dsh-project-env bundle patch: one row over the active profile.
+- insert:
+    - id: project-env
+      name: dsh-project-env
