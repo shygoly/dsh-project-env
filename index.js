@@ -185,11 +185,11 @@ function metaSectionTool(service) {
       schema: { type: 'string' },
       render: (_args, value) => [{ type: 'text', text: value }],
     },
-    async execute(args) {
+    async execute(args, exec) {
       const kind = args?.kind
       const anchor = args?.anchor
       const maxBytes = Number.isFinite(args?.maxBytes) && args.maxBytes > 0 ? args.maxBytes : service.config.defaultMaxBytes
-      return service.readSection(args?.agent, kind, anchor, maxBytes)
+      return service.readSection(exec?.agent, kind, anchor, maxBytes)
     },
   }
 }
